@@ -1,9 +1,11 @@
 import { useState } from "react";
 import SearchBar from "./Components/SearchBar";
 import MovieList from "./Components/MovieList";
+import MovieDetails from "./Components/MovieDetails";
 
 function App() {
   const [movies, setMovies] = useState([]);
+  const [selectedMovieID, setSelectedMovieID] = useState(null);
 
   const fetchMovies = async (query) => {
     const res = await fetch(
@@ -11,18 +13,23 @@ function App() {
     );
     const data = await res.json();
     setMovies(data.Search || []);
+    setSelectedMovieID(null);
   };
 
   const handleMovieClick = (imdbID) => {
-    console.log("Klickade på film:", imdbID);
-    // Här kan vi senare visa MovieDetails
+    setSelectedMovieID(imdbID);
   };
 
   return (
     <div>
       <h1>Movie App</h1>
       <SearchBar onSearch={fetchMovies}/>
+
+      {selectedMovieID ? (
+        <MovieDetails imdbID={selectedMovieID}/>
+      ) : (
       <MovieList movies={movies} onMovieClick={handleMovieClick} />
+      )}
     </div>
   );
 }
