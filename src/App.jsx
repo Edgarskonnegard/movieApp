@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SearchBar from "./Components/SearchBar";
+import MovieList from "./Components/MovieList";
 
 function App() {
   const [movies, setMovies] = useState([]);
@@ -12,15 +13,16 @@ function App() {
     setMovies(data.Search || []);
   };
 
+  const handleMovieClick = (imdbID) => {
+    console.log("Klickade på film:", imdbID);
+    // Här kan vi senare visa MovieDetails
+  };
+
   return (
     <div>
       <h1>Movie App</h1>
       <SearchBar onSearch={fetchMovies}/>
-      <ul>
-        {movies.map((m) => (
-          <li key={m.imdbID}>{m.Title} ({m.Year})</li>
-        ))}
-      </ul>
+      <MovieList movies={movies} onMovieClick={handleMovieClick} />
     </div>
   );
 }
