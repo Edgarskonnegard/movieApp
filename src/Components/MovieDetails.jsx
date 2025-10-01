@@ -5,6 +5,7 @@ export default function MovieDetails({ imdbID }) {
   const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
   useEffect(() => {
+    if (!imdbID) return;
     const fetchDetails = async () => {
       const res = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&i=${imdbID}`);
       const data = await res.json();
@@ -13,10 +14,11 @@ export default function MovieDetails({ imdbID }) {
     if (imdbID) fetchDetails();
   }, [imdbID]);
 
-  if (!details) return <p>Laddar...</p>;
+  if (!details) return null;
 
   return (
     <div>
+      <button onClick={() => setDetails(null)}>Tillbaka</button>
       <h2>{details.Title} ({details.Year})</h2>
       <img src={details.Poster !== "N/A" ? details.Poster : "https://via.placeholder.com/200"} alt={details.Title} />
       <p><strong>Regissör:</strong> {details.Director}</p>
