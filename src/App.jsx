@@ -3,6 +3,7 @@ import SearchBar from "./Components/SearchBar";
 import MovieList from "./Components/MovieList";
 import MovieDetails from "./Components/MovieDetails";
 import Favorites from "./Components/Favorites";
+import TutorialView from "./Components/TutorialView";
 import "./App.css";
 import { GiPopcorn } from "react-icons/gi";
 
@@ -11,6 +12,8 @@ function App() {
   const [selectedMovieID, setSelectedMovieID] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(false);
+
 
 
   useEffect(() => {
@@ -44,33 +47,62 @@ function App() {
     setSelectedMovieID(imdbID);
   };
 
-
   return (
     <div className="app-container">
       <h1 className="app-header" >
         Movie 
           <GiPopcorn style={{ marginRight: "10px", color: "#ffcc00" }}/> 
         App</h1>
-      <button className="show-fav-btn" onClick={() => setShowFavorites(!showFavorites) & setSelectedMovieID(null)}>
-        {showFavorites ? "Tillbaka till sök" : "Visa favoriter"}
-      </button>
+      <div className="top-buttons">
+  <button
+    className="top-btn"
+    onClick={() => {
+      setShowFavorites(true);
+      setSelectedMovieID(null);
+      setShowTutorial(false);
+    }}
+  >
+   Favoriter
+  </button>
+
+  <button
+    className="top-btn"
+    onClick={() => {
+      setShowTutorial(true);
+      setSelectedMovieID(null);
+      setShowFavorites(false);
+    }}
+  >
+    📖 Tutorial
+  </button>
+</div>
+
       <SearchBar onSearch={fetchMovies}/>
 
-      {selectedMovieID ? (
-        <MovieDetails 
-          imdbID={selectedMovieID}
-          favorites={favorites} 
-          onToggleFavorite={toggleFavorite}
-          onBack={handleMovieClick} />
-        ) : (
-          <MovieList 
-            movies={showFavorites ? favorites : movies} 
-            onMovieClick={handleMovieClick} 
-            favorites={favorites} 
-            onToggleFavorite={toggleFavorite}
-          />
-        )
-        }
+    {showTutorial ? (
+      <TutorialView onClose={() => setShowTutorial(false)} />
+    ) : selectedMovieID ? (
+      <MovieDetails
+        imdbID={selectedMovieID}
+        favorites={favorites}
+        onToggleFavorite={toggleFavorite}
+        onBack={() => setSelectedMovieID(null)}
+      />
+    ) : (showFavorites ? (
+      <Favorites
+        movies={favorites}
+        onMovieClick={handleMovieClick}
+        favorites={favorites}
+        onToggleFavorite={toggleFavorite}
+        onBack={() => setShowFavorites(false)}
+      />) : (
+      <MovieList
+        movies={movies}
+        onMovieClick={handleMovieClick}
+        favorites={favorites}
+        onToggleFavorite={toggleFavorite}
+      />)
+    )}
     </div>
   );
 }

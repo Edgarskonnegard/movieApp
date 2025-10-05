@@ -79,9 +79,18 @@
   color: white;
   cursor: pointer;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0);
-  transition: background 0.3s;
+  transition: background 0.3s, transform 0.7s;
+  -webkit-transition: background 0.3s, transform 0.7s;
+  -moz-transition: background 0.3s, transform 0.7s;
+  -ms-transition: background 0.3s, transform 0.7s;
+  -o-transition: background 0.3s, transform 0.7s;
 }
 
 .favorite-btn:hover {
-  background-color: #ff666619;
+  background-color: #ff666600;
+  transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+  -moz-transform: scale(1.2);
+  -ms-transform: scale(1.2);
+  -o-transform: scale(1.2);
 }

@@ -1,0 +1,56 @@
+.tutorial-view {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #1d1d1d;
+  color: #f5f5f5;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.tutorial-view h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tutorial-section {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #2a2a2a;
+  border-radius: 8px;
+}
+
+.tutorial-section h3 {
+  margin-top: 0;
+  color: #ffd966;
+}
+
+.tutorial-section pre {
+  background: #000;
+  padding: 10px;
+  border-radius: 5px;
+  overflow-x: auto;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.tutorial-back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: #ff3c3c;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background 0.3s;
+}
+
+.tutorial-back-btn:hover {
+  background-color: #ff6666;
+}
