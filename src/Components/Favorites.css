@@ -1,0 +1,19 @@
+.favorites-back-btn {
+  position: absolute !important;
+  top: 20px !important;
+  left: 20px !important;
+  padding: 10px 15px !important;
+  font-size: 16px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background-color: #ff3c3c !important;
+  color: white !important;
+  cursor: pointer !important;
+  z-index: 1000 !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3) !important;
+  transition: background 0.3s !important;
+}
+
+.favorites-back-btn:hover {
+  background-color: #ff6666 !important;
+}

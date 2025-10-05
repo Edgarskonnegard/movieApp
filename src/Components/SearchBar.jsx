@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./SearchBar.css"
 
 export default function SearchBar({ onSearch }) {
   const [query, setQuery] = useState("");
@@ -11,7 +12,7 @@ export default function SearchBar({ onSearch }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="search-bar-container" onSubmit={handleSubmit}>
       <input
         type="text"
         value={query}

@@ -1,0 +1,52 @@
+.movie-card {
+  position: relative;
+  width: 180px;
+  padding: 15px;
+  margin: 15px;
+  background: linear-gradient(145deg, #fdf1e008, #fff0e043); /* ljusbeige → lite mörkare */
+  border-radius: 12px;
+  box-shadow: 4px 4px 10px rgba(255, 0, 0, 0.914);
+  border: 2px dashed #2d0101; /* som en perforerad kant */
+  text-align: center;
+  font-family: 'Courier New', monospace; /* retro-stil */
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(145deg, #fdf1e008, #fe59b948); /* ljusbeige → lite mörkare */
+  box-shadow: 6px 6px 15px rgb(255, 120, 149);
+}
+
+/* Poster */
+.movie-card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+/* Titel */
+.movie-card h3 {
+  margin: 5px 0;
+  font-size: 16px;
+  color: #e0e6eddd;
+}
+
+/* År */
+.movie-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #d8d8d8;
+}
+
+/* Favoritknapp */
+.movie-card button.favorite-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
