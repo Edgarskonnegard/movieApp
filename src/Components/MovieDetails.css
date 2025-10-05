@@ -1,0 +1,87 @@
+.movie-details {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  gap: 20px;
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(145deg, #2100002f 0%, #210000 50%, #7800002b); /* ljusbeige → lite mörkare */
+  
+}
+
+.movie-details-poster {
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.movie-details-info {
+  flex: 1;
+  color: #e1ceb8;
+}
+.movie-details-info .plot {
+  font-size: 20px;
+}
+.movie-details-info p {
+  font-size: 13px;
+}
+.movie-details-info h2 {
+  margin-top: 0;
+  font-size: 28px;
+  color: #e9cf9f;
+}
+
+.movie-details-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.movie-details-actions button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.movie-details-actions .back-btn {
+  position: fixed;      /* fixerar knappen på skärmen */
+  top: 20px;            /* 20px från toppen */
+  left: 20px;           /* ändrat från right → left */
+  padding: 10px 15px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #ff3c3c;
+  color: white;
+  cursor: pointer;
+  z-index: 1000;        /* ligger ovanpå allt */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background 0.3s;
+}
+
+.back-btn:hover {
+  background-color: #ff666600;
+}
+
+/* Favoritknapp */
+.movie-details-actions .favorite-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 50%;
+  background-color: #ff3c3c00;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0);
+  transition: background 0.3s;
+}
+
+.favorite-btn:hover {
+  background-color: #ff666619;
+}
